@@ -1,0 +1,171 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║     HEALTHCARE MANAGEMENT SYSTEM - STARTUP CHECKLIST                ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Follow these steps IN ORDER:
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 1: START DOCKER DESKTOP                                         │
+└──────────────────────────────────────────────────────────────────────┘
+
+   [ ] Open Docker Desktop application
+   [ ] Wait for Docker to fully start (1-2 minutes)
+   [ ] See Docker whale icon in system tray (bottom-right)
+   [ ] Icon is steady, not animated
+   [ ] Open terminal and run: docker --version
+   [ ] See version number (not an error)
+   [ ] Run: docker ps
+   [ ] See a table (even if empty, not an error)
+
+   ✓ Docker Desktop is RUNNING!
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 2: START THE APPLICATION                                        │
+└──────────────────────────────────────────────────────────────────────┘
+
+   Choose ONE option:
+
+   OPTION A (Easiest):
+   [ ] Double-click: start.bat
+   [ ] Watch the terminal window
+
+   OPTION B (Command Line):
+   [ ] Open PowerShell/Command Prompt
+   [ ] cd "D:\Java Project"
+   [ ] Run: docker-compose up --build -d
+
+   ✓ Build started!
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 3: WAIT FOR BUILD (First time: 5-10 minutes)                   │
+└──────────────────────────────────────────────────────────────────────┘
+
+   [ ] Be patient - first build takes time
+   [ ] Watch logs: docker-compose logs -f
+   [ ] Or double-click: logs.bat
+   [ ] Wait for "Started HealthcareManagementApplication"
+   [ ] Check status: docker-compose ps
+   [ ] All 3 services show "Up"
+
+   ✓ Services are running!
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 4: ACCESS THE APPLICATION                                       │
+└──────────────────────────────────────────────────────────────────────┘
+
+   [ ] Open browser
+   [ ] Go to: http://localhost:3000
+   [ ] See login page
+   [ ] Try backend: http://localhost:8080/actuator/health
+   [ ] See: {"status":"UP"}
+
+   ✓ Application is accessible!
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 5: LOGIN AND TEST                                               │
+└──────────────────────────────────────────────────────────────────────┘
+
+   [ ] Login as Patient:
+       Email: patient1@example.com
+       Password: PatientPass123
+   [ ] See Patient Dashboard
+   [ ] Click "Book New Appointment"
+   [ ] Select a doctor
+   [ ] Choose date and time
+   [ ] Submit booking
+   [ ] See appointment in list
+
+   [ ] Logout
+   [ ] Login as Doctor:
+       Email: doctor1@example.com
+       Password: DoctorPass123
+   [ ] See Doctor Dashboard
+   [ ] View appointments
+   [ ] Update appointment status
+
+   [ ] Logout
+   [ ] Login as Admin:
+       Email: admin@example.com
+       Password: AdminPass123
+   [ ] See Admin Dashboard
+   [ ] View analytics
+   [ ] See user list
+   [ ] View all appointments
+
+   ✓ All features working!
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                       │
+└──────────────────────────────────────────────────────────────────────┘
+
+   Problem: Docker Desktop won't start
+   [ ] Restart computer
+   [ ] Check Windows Features (Hyper-V, WSL)
+   [ ] Update WSL: wsl --update
+   [ ] Reinstall Docker Desktop
+
+   Problem: Build fails
+   [ ] Run: docker-compose down -v
+   [ ] Run: docker system prune -a
+   [ ] Run: docker-compose up --build -d
+
+   Problem: Can't access localhost:3000
+   [ ] Wait 2-3 minutes after build
+   [ ] Check: docker-compose ps (all should be "Up")
+   [ ] Check logs: docker-compose logs frontend
+   [ ] Try: http://localhost:8080/actuator/health first
+
+   Problem: Port already in use
+   [ ] Run: docker-compose down
+   [ ] Find process: netstat -ano | findstr :8080
+   [ ] Kill process: taskkill /PID <PID> /F
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ QUICK REFERENCE                                                       │
+└──────────────────────────────────────────────────────────────────────┘
+
+   URLs:
+   • Frontend:  http://localhost:3000
+   • Backend:   http://localhost:8080/api
+   • Swagger:   http://localhost:8080/swagger-ui.html
+   • Health:    http://localhost:8080/actuator/health
+
+   Credentials:
+   • Admin:   admin@example.com / AdminPass123
+   • Doctor:  doctor1@example.com / DoctorPass123
+   • Patient: patient1@example.com / PatientPass123
+
+   Commands:
+   • Start:   docker-compose up -d
+   • Stop:    docker-compose down
+   • Logs:    docker-compose logs -f
+   • Status:  docker-compose ps
+   • Restart: docker-compose restart
+
+   Scripts:
+   • start.bat - Start everything
+   • stop.bat  - Stop everything
+   • logs.bat  - View logs
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ SUCCESS CRITERIA                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+   You're successful when:
+   ✓ Docker Desktop is running
+   ✓ All 3 containers are "Up"
+   ✓ Can access http://localhost:3000
+   ✓ Can login with demo credentials
+   ✓ Can book appointments as patient
+   ✓ Can view appointments as doctor
+   ✓ Can see analytics as admin
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║  CURRENT STATUS: Waiting for Docker Desktop to start                ║
+║                                                                      ║
+║  NEXT STEP: Open Docker Desktop application                         ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
